@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concours Trainer — ENSAM, Médecine &amp; ENSA</title>
+<style>
+  :root { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f5f7; color: #1f2937; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 60px 20px; }
+  h1 { margin-top: 0; font-size: 1.8rem; }
+  p.lead { color: #6b7280; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: white; border-radius: 14px; padding: 24px;
+    box-shadow: 0 2px 14px rgba(20,30,40,.08);
+    border-top: 5px solid var(--accent, #2563eb);
+    transition: transform .12s ease;
+  }
+  a.card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(20,30,40,.13); }
+  a.card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+  a.card p { margin: 0; color: #6b7280; font-size: .92rem; line-height: 1.5; }
+  a.card .count { margin-top: 10px; display: inline-block; font-size: .78rem; font-weight: 700;
+    background: var(--accent); color: white; border-radius: 999px; padding: 3px 10px; opacity: .85; }
+  .ensam { --accent: #1b2a4a; }
+  .medecine { --accent: #0f6e64; }
+  .ensa { --accent: #14613b; }
+  .note { margin-top: 36px; font-size: .82rem; color: #9ca3af; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📚 Concours Trainer</h1>
+  <p class="lead">
+    Plateforme d'entraînement hors-ligne aux concours d'accès au Maroc.
+    Ouvre directement dans ton navigateur — aucune connexion internet ni serveur requis
+    (sauf pour le rendu LaTeX des formules, qui utilise le CDN KaTeX).
+  </p>
+
+  <div class="cards">
+    <a class="card ensam" href="ensam/index.html">
+      <h2>🎓 ENSAM</h2>
+      <p>QCM Mathématiques &amp; Physique — Sciences Mathématiques A et B (sessions 2012–2025). Barème +2 / −1.</p>
+      <span class="count">110 questions</span>
+    </a>
+    <a class="card medecine" href="medecine/index.html">
+      <h2>✚ Médecine</h2>
+      <p>QCM Physique, Chimie, Mathématiques &amp; Biologie — concours Médecine / Pharmacie / Médecine Dentaire. Sans pénalité.</p>
+      <span class="count">50 questions</span>
+    </a>
+    <a class="card ensa" href="ensa/index.html">
+      <h2>🏛️ ENSA</h2>
+      <p>QCM Mathématiques &amp; Physique-Chimie — concours d'accès en 1ʳᵉ année des ENSA Maroc (sessions 2019–2025). Barème +1 / −0,25.</p>
+      <span class="count">142 questions</span>
+    </a>
+  </div>
+
+  <p class="note">
+    Version portable statique — données intégrées directement dans les fichiers JS, aucune base de données.
+    Double-clique sur <code>index.html</code> pour ouvrir dans le navigateur.
+  </p>
+</div>
+</body>
+</html>

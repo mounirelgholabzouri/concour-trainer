@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entraînement Concours ENSA — Accès 1ʳᵉ année</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy: #14613b;
+    --navy-light: #1e7d52;
+    --gold: #e0a32e;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">ENSA</span>
+    <span class="brand-sub">Entraînement Concours — Accès en 1ʳᵉ année des ENSA Maroc</span>
+  </div>
+  <div id="timer" class="timer hidden">⏱ <span id="timer-value">00:00</span></div>
+</header>
+
+<main id="app">
+
+  <section id="screen-setup" class="screen">
+    <h1>Prépare ton entraînement</h1>
+    <p class="lead">
+      QCM Mathématiques &amp; Physique-Chimie dans l'esprit du concours d'accès en 1ʳᵉ année
+      des ENSA Maroc (sessions 2019–2025). Chaque corrigé détaille une technique d'élimination.
+    </p>
+
+    <div class="config-grid">
+      <div class="config-card">
+        <h3>Matière</h3>
+        <div class="chip-group" id="filter-subject">
+          <button class="chip active" data-value="all">Toutes</button>
+          <button class="chip" data-value="Mathématiques">Mathématiques</button>
+          <button class="chip" data-value="Physique-Chimie">Physique-Chimie</button>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h3>Session</h3>
+        <div class="chip-group" id="filter-year">
+          <button class="chip active" data-value="all">Toutes</button>
+          <button class="chip" data-value="2025">2025</button>
+          <button class="chip" data-value="2023">2023</button>
+          <button class="chip" data-value="2022">2022</button>
+          <button class="chip" data-value="2021">2021</button>
+          <button class="chip" data-value="2019">2019</button>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h3>Nombre de questions</h3>
+        <div class="chip-group" id="filter-count">
+          <button class="chip" data-value="10">10</button>
+          <button class="chip active" data-value="20">20</button>
+          <button class="chip" data-value="40">40</button>
+          <button class="chip" data-value="all">Toutes (max)</button>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h3>Mode</h3>
+        <div class="chip-group" id="filter-mode">
+          <button class="chip active" data-value="exam">Examen (chrono + barème réel)</button>
+          <button class="chip" data-value="practice">Entraînement libre (sans chrono)</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="match-count">
+      <span id="match-count">0</span> question(s) correspondent à ta sélection.
+    </p>
+
+    <button id="btn-start" class="btn-primary">Démarrer l'entraînement</button>
+
+    <p class="disclaimer">
+      ⚠️ Questions transcrites depuis les sujets du concours d'accès aux ENSA Maroc.
+      Les corrigés ont été recalculés — recoupe avec le corrigé officiel en cas de doute.
+      Barème allégé : +1 / −0,25.
+    </p>
+    <p style="margin-top:10px;font-size:.85rem;">
+      <a href="../index.html" style="color:var(--navy);">← Retour à l'accueil</a>
+    </p>
+  </section>
+
+  <section id="screen-quiz" class="screen hidden">
+    <div class="quiz-progress">
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <div class="progress-label">
+        Page <span id="page-index">1</span> / <span id="page-total">1</span>
+        &nbsp;·&nbsp; Questions <span id="page-range">1–10</span> / <span id="q-total">20</span>
+        &nbsp;·&nbsp; Score actuel : <span id="running-score">0</span> pts
+      </div>
+    </div>
+    <div id="page-questions" class="page-questions"></div>
+    <div class="quiz-nav">
+      <button id="btn-validate" class="btn-primary hidden">Valider la page</button>
+      <button id="btn-next" class="btn-secondary hidden">Page suivante →</button>
+    </div>
+  </section>
+
+  <section id="screen-results" class="screen hidden">
+    <h1>Résultats</h1>
+    <div class="score-summary">
+      <div class="score-big">
+        <span id="final-score">0</span> <span class="score-out-of">/ <span id="final-max">0</span> pts</span>
+      </div>
+      <div class="score-detail">
+        <p><span id="final-correct">0</span> bonnes réponses sur <span id="final-total">0</span></p>
+        <p id="final-time-row" class="hidden">Temps écoulé : <span id="final-time">00:00</span></p>
+        <p class="appraisal" id="final-appraisal"></p>
+      </div>
+    </div>
+    <h2>Revue détaillée</h2>
+    <div id="review-list" class="review-list"></div>
+    <div class="quiz-nav">
+      <button id="btn-restart" class="btn-primary">Recommencer un entraînement</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  Source : Concours d'accès en 1ʳᵉ année des ENSA Maroc — sessions 2019–2025.
+  Outil d'entraînement personnel, non officiel. Version hors-ligne.
+</footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
